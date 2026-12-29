@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block main %}
+    <div class="text-start">
+        <!-- Hero Banner -->
+        <div class="hero p-5 mb-4">
+            <h1 class="display-5 fw-bold mb-2">Welcome to Grand Line Hub</h1>
+            <p class="lead mb-4 opacity-75">
+                Track your One Piece watch progress, filter out filler arcs, browse 30+ characters &amp; bounties, and enlist in the Straw Hat Grand Fleet.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/tracker" class="btn btn-warning fw-bold px-4">Open Watch Tracker &rarr;</a>
+                <a href="/characters" class="btn btn-outline-light px-4">Browse Characters</a>
+            </div>
+        </div>
+
+        <!-- Live Stats Row -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small text-uppercase fw-bold mb-1">Canon Progress</div>
+                        <div class="display-6 fw-bold text-success mb-2">{{ progress_pct }}%</div>
+                        <div class="progress mb-2" style="height: 10px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: {{ progress_pct }}%;"></div>
+                        </div>
+                        <div class="small text-muted">{{ completed_arcs }} / {{ total_arcs }} canon arcs watched</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small text-uppercase fw-bold mb-1">Characters Indexed</div>
+                        <div class="display-6 fw-bold text-primary mb-2">{{ character_count }}</div>
+                        <div class="small text-muted">Searchable by name, crew, Devil Fruit &amp; bounty</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="text-muted small text-uppercase fw-bold mb-1">Grand Fleet Recruits</div>
+                        <div class="display-6 fw-bold text-warning mb-2">{{ recruit_count }}</div>
+                        <div class="small text-muted">Pirates sworn under Luffy's banner</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Navigation Cards -->
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Watch Tracker</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            Check off arcs from Romance Dawn through Elbaph and toggle filler arcs off anytime.
+                        </p>
+                        <a href="/tracker" class="btn btn-sm btn-outline-dark align-self-start">Go to Tracker &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Character Database</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            Explore the Straw Hats, Emperors, Cross Guild, and Grand Fleet captains with live bounty badges.
+                        </p>
+                        <a href="/characters" class="btn btn-sm btn-outline-dark align-self-start">View Characters &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Join the Grand Fleet</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            Pick your role, list your Devil Fruit, and add your name to the SQLite-backed fleet roster.
+                        </p>
+                        <a href="/join" class="btn btn-sm btn-outline-dark align-self-start">Enlist Now &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

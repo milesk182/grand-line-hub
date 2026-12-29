@@ -1,0 +1,142 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Crew
+{% endblock %}
+
+{% block main %}
+    <div class="text-start">
+        <h1 class="mb-2">The Straw Hat Pirates</h1>
+        <p class="text-muted mb-4">Current bounties and roles of Luffy's crew sailing the Grand Line.</p>
+        <hr>
+
+        <div class="table-responsive mb-5">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>Bounty (Berries)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="/static/images/luffy.png" alt="Monkey D. Luffy" class="crew-avatar">
+                                <span class="fw-bold">Monkey D. Luffy</span>
+                            </div>
+                        </td>
+                        <td>Captain</td>
+                        <td class="text-end text-nowrap"><span class="bounty-badge">฿ 3,000,000,000</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="/static/images/zoro.png" alt="Roronoa Zoro" class="crew-avatar">
+                                <span class="fw-bold">Roronoa Zoro</span>
+                            </div>
+                        </td>
+                        <td>Combatant / Swordsman</td>
+                        <td class="text-end text-nowrap"><span class="bounty-badge">฿ 1,111,000,000</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="/static/images/jinbe.png" alt="Jinbe" class="crew-avatar">
+                                <span class="fw-bold">Jinbe</span>
+                            </div>
+                        </td>
+                        <td>Helmsman</td>
+                        <td class="text-end text-nowrap"><span class="bounty-badge">฿ 1,100,000,000</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="/static/images/sanji.png" alt="Sanji" class="crew-avatar">
+                                <span class="fw-bold">Sanji</span>
+                            </div>
+                        </td>
+                        <td>Cook</td>
+                        <td class="text-end text-nowrap"><span class="bounty-badge">฿ 1,032,000,000</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="/static/images/robin.png" alt="Nico Robin" class="crew-avatar">
+                                <span class="fw-bold">Nico Robin</span>
+                            </div>
+                        </td>
+                        <td>Archaeologist</td>
+                        <td class="text-end text-nowrap"><span class="bounty-badge">฿ 930,000,000</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="/static/images/usopp.png" alt="Usopp" class="crew-avatar">
+                                <span class="fw-bold">Usopp</span>
+                            </div>
+                        </td>
+                        <td>Sniper</td>
+                        <td class="text-end text-nowrap"><span class="bounty-badge">฿ 500,000,000</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="/static/images/franki.png" alt="Franky" class="crew-avatar">
+                                <span class="fw-bold">Franky</span>
+                            </div>
+                        </td>
+                        <td>Shipwright</td>
+                        <td class="text-end text-nowrap"><span class="bounty-badge">฿ 394,000,000</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="/static/images/brook.png" alt="Brook" class="crew-avatar">
+                                <span class="fw-bold">Brook</span>
+                            </div>
+                        </td>
+                        <td>Musician</td>
+                        <td class="text-end text-nowrap"><span class="bounty-badge">฿ 383,000,000</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="/static/images/nami.png" alt="Nami" class="crew-avatar">
+                                <span class="fw-bold">Nami</span>
+                            </div>
+                        </td>
+                        <td>Navigator</td>
+                        <td class="text-end text-nowrap"><span class="bounty-badge">฿ 366,000,000</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="/static/images/choper.png" alt="Tony Tony Chopper" class="crew-avatar">
+                                <span class="fw-bold">Tony Tony Chopper</span>
+                            </div>
+                        </td>
+                        <td>Doctor</td>
+                        <td class="text-end text-nowrap"><span class="bounty-badge">฿ 1,000</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="h4 mb-3">Honorable Mention</h2>
+        <div class="card-body">
+            <div class="d-flex align-items-center gap-3">
+                <img src="/static/images/vivi.png" alt="Nefertari Vivi" class="crew-avatar" style="width: 64px; height: 64px;">
+                <div class="flex-grow-1">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                        <h5 class="card-title mb-0 fw-bold">Nefertari Vivi (&amp; Karoo)</h5>
+                        <span class="badge bg-warning text-dark">Former Member / Honorary Nakama</span>
+                    </div>
+                    <p class="card-text mb-0">
+                        Princess of Arabasta who sailed with the Straw Hats through the Arabasta Saga. Though she stayed behind to fulfill her duties to her kingdom, the crew's iconic X-mark farewell cements her as a lifelong Straw Hat.
+                    </p>
+                </div>
+            </div>
+        </div>
+{% endblock %}

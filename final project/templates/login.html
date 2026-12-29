@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+    <div class="auth-wrapper">
+        <div class="auth-card p-4 p-md-5 text-start">
+            <h1 class="brand-title text-center mb-1" style="font-size: 2.5rem; color: #0b192c;">Grand Line Hub</h1>
+            <p class="text-muted text-center small mb-4">Sign in to track arcs, save characters &amp; manage your fleet.</p>
+
+            <form action="/login" method="post">
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-bold small">Username</label>
+                    <input autocomplete="off" autofocus class="form-control" id="username" name="username" placeholder="Username" type="text" required>
+                </div>
+                <div class="mb-4">
+                    <label for="password" class="form-label fw-bold small">Password</label>
+                    <input class="form-control" id="password" name="password" placeholder="Password" type="password" required>
+                </div>
+                <button class="btn btn-warning fw-bold w-100 py-2" type="submit">Log In</button>
+            </form>
+
+            <p class="text-center small text-muted mt-3 mb-0">
+                New pirate? <a href="/register" class="fw-bold text-decoration-none">Create an account</a>
+            </p>
+        </div>
+    </div>
+{% endblock %}

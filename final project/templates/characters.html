@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Characters
+{% endblock %}
+
+{% block main %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Characters</h1>
+        <form action="/characters" method="get" class="d-flex gap-2">
+            <input class="form-control" name="q" placeholder="Search name, alias, crew..." type="search" value="{{ query }}">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+    </div>
+
+    {% if characters %}
+        <div class="table-responsive">
+            <table class="table table-striped align-middle text-start">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Alias</th>
+                        <th>Affiliation</th>
+                        <th>Devil Fruit</th>
+                        <th class="text-end">Bounty (Beli)</th>
+                        <th>Arc Introduced</th>
+                        <th class="text-end">Favorite</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in characters %}
+                        <tr>
+                            <td class="fw-bold">{{ c.name }}</td>
+                            <td>{{ c.alias }}</td>
+                            <td>{{ c.affiliation }}</td>
+                            <td>{{ c.devil_fruit }}</td>
+                            <td class="text-end text-nowrap"><span class="bounty-badge">฿ {{ c.bounty | beli }}</span></td>
+                            <td>{{ c.arc_introduced }}</td>
+                            <td class="text-end text-nowrap">
+                                <form action="/bookmarks/toggle/{{ c.id }}" method="post" class="d-inline bookmark-form">
+                                    {% if c.id in bookmarked_ids %}
+                                        <button type="submit" class="btn btn-sm btn-warning fw-bold">&starf; Saved</button>
+                                    {% else %}
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">&star; Save</button>
+                                    {% endif %}
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted mt-4">No characters found matching "{{ query }}".</p>
+    {% endif %}
+{% endblock %}

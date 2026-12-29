@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Favorites
+{% endblock %}
+
+{% block main %}
+    <div class="text-start">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h1 class="mb-1">Favorite Characters</h1>
+                <p class="text-muted mb-0">Your saved pirates, Marines, and Emperors.</p>
+            </div>
+            <a href="/characters" class="btn btn-outline-dark btn-sm">Browse All &rarr;</a>
+        </div>
+
+        {% if characters %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Name</th>
+                            <th>Alias</th>
+                            <th>Affiliation</th>
+                            <th>Devil Fruit</th>
+                            <th class="text-end">Bounty (Beli)</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in characters %}
+                            <tr>
+                                <td class="fw-bold">{{ c.name }}</td>
+                                <td>{{ c.alias }}</td>
+                                <td>{{ c.affiliation }}</td>
+                                <td>{{ c.devil_fruit }}</td>
+                                <td class="text-end"><span class="bounty-badge">฿ {{ c.bounty | beli }}</span></td>
+                                <td class="text-end">
+                                    <form action="/bookmarks/toggle/{{ c.id }}" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="card shadow-sm p-4 text-center">
+                <p class="text-muted mb-3">You haven't bookmarked any characters yet.</p>
+                <a href="/characters" class="btn btn-warning fw-bold mx-auto">Explore Characters</a>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

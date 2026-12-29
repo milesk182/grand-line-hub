@@ -1,0 +1,77 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Watch Tracker
+{% endblock %}
+
+{% block main %}
+    <div class="text-start">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <div>
+                <h1 class="mb-1">One Piece Watch Tracker</h1>
+                <p class="text-muted mb-0">Check off arcs as you watch. Toggle filler arcs on or off.</p>
+            </div>
+            <div>
+                {% if hide_filler %}
+                    <a href="/tracker" class="btn btn-outline-secondary">Show Filler Arcs</a>
+                {% else %}
+                    <a href="/tracker?hide_filler=1" class="btn btn-warning fw-bold">Hide Filler Arcs</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="fw-bold">Your Progress</span>
+                    <span class="fw-bold progress-summary">{{ completed_count }} / {{ total_arcs }} arcs ({{ progress_pct }}%)</span>                </div>
+                <div class="progress" style="height: 22px;">
+                    <div class="progress-bar bg-success fw-bold" role="progressbar" style="width: {{ progress_pct }}%;">
+                        {% if progress_pct > 5 %}{{ progress_pct }}%{% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Saga</th>
+                        <th>Arc</th>
+                        <th>Type</th>
+                        <th>Episodes</th>
+                        <th class="text-end">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for arc in arcs %}
+                        {% set is_done = arc.id in completed_ids %}
+                        <tr class="{% if is_done %}table-success{% endif %}">
+                            <td class="text-muted small">{{ arc.saga }}</td>
+                            <td class="fw-bold">{{ arc.title }}</td>
+                            <td>
+                                {% if arc.is_filler %}
+                                    <span class="badge bg-secondary">Filler</span>
+                                {% else %}
+                                    <span class="badge bg-primary">Canon</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ arc.episode_range }}</td>
+                            <td class="text-end">
+                                <form action="/tracker/toggle/{{ arc.id }}" method="post" class="d-inline">
+                                    <input type="hidden" name="hide_filler" value="{{ '1' if hide_filler else '' }}">
+                                    {% if is_done %}
+                                        <button type="submit" class="btn btn-sm btn-success fw-bold">&check; Completed</button>
+                                    {% else %}
+                                        <button type="submit" class="btn btn-sm btn-outline-dark">Mark Complete</button>
+                                    {% endif %}
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}
